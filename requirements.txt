@@ -1,0 +1,5 @@
+# Stage 1: reading and cleaning documents
+pandas
+python-docx
+pdfplumber
+beautifulsoup4

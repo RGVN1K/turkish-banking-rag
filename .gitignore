@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environments and secrets
+.env
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Generated indexes and model caches (rebuilt from code)
+chroma_db/
+indexes/
+*.faiss
+.cache/
+
+# OS
+Thumbs.db
+.DS_Store
+
+data/interim/
