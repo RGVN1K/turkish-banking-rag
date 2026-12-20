@@ -3,3 +3,10 @@ pandas
 python-docx
 pdfplumber
 beautifulsoup4
+
+# Stage 2: chunking and embeddings
+# NOTE: install PyTorch FIRST with the CUDA command from the README / stage 2 notes.
+# Installed from PyPI on Windows, torch comes CPU-only.
+numpy
+transformers
+sentence-transformers
