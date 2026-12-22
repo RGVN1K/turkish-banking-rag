@@ -10,3 +10,6 @@ beautifulsoup4
 numpy
 transformers
 sentence-transformers
+
+# Stage 3-4: question pooling and retrieval comparison
+scikit-learn
