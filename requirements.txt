@@ -16,3 +16,6 @@ scikit-learn
 
 # Stage 6: calling the language models
 requests
+
+# Stage 7: demo page
+streamlit

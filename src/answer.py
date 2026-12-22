@@ -16,7 +16,7 @@ Changed after reading the first answers of the small model (prompt version 1, de
   that answers the question.
 - Rules 3, 4 and 8 below.
 """
-from llm import generate
+from llm import PATIENT, generate
 
 SYSTEM = """Sen Türk bankacılık mevzuatı hakkında bilgi veren bir asistansın. Kullanıcı bir banka müşterisidir, hukukçu değildir.
 
@@ -65,5 +65,5 @@ def build_user_prompt(question: str, passages: list[dict]) -> str:
     return f"KAYNAKLAR:\n\n{sources}\n\nSORU: {question}"
 
 
-def answer(model: str, question: str, passages: list[dict]) -> tuple[dict | None, dict]:
-    return generate(model, SYSTEM, build_user_prompt(question, passages), build_schema(passages))
+def answer(model: str, question: str, passages: list[dict], waits: tuple = PATIENT) -> tuple[dict | None, dict]:
+    return generate(model, SYSTEM, build_user_prompt(question, passages), build_schema(passages), waits)

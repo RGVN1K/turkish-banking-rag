@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from answer import SYSTEM, answer, build_schema, build_user_prompt
-from llm import LLMS
+from llm import LLMS, LLMError
 
 
 def main() -> None:
@@ -47,7 +47,10 @@ def main() -> None:
         key = hashlib.sha256((name + SYSTEM + json.dumps(build_schema(c["passages"])) + prompt).encode()).hexdigest()[:12]
         if done.get(c["gid"], {}).get("key") == key and done[c["gid"]]["answer"]:
             continue
-        result, info = answer(args.model, c["question"], c["passages"])
+        try:
+            result, info = answer(args.model, c["question"], c["passages"])
+        except LLMError as e:
+            raise SystemExit(str(e))  # finished answers are saved; start the same command again
         done[c["gid"]] = {"gid": c["gid"], "key": key, "model": name, "answer": result, **info}
         # Write the whole file after every answer, in question order.
         rows = [done[x["gid"]] for x in contexts if x["gid"] in done]

@@ -26,6 +26,15 @@ LLMS = {
 }
 
 
+# Waiting times in seconds when Google's servers are busy. Evaluation has time, a demo user doesn't.
+PATIENT = (20, 40, 60, 80)
+QUICK = (2, 5)
+
+
+class LLMError(RuntimeError):
+    """The model can't be reached or refused the request."""
+
+
 def api_key() -> str:
     """Read the key from the .env file. It is never written in the code: the code is public on GitHub."""
     key = os.environ.get("GEMINI_API_KEY", "")
@@ -36,11 +45,11 @@ def api_key() -> str:
             if name.strip() == "GEMINI_API_KEY":
                 key = value.strip().strip("\"'")
     if not key:
-        raise SystemExit("No API key. Put this line in the .env file in the project folder: GEMINI_API_KEY=your_key")
+        raise LLMError("No API key. Put this line in the .env file in the project folder: GEMINI_API_KEY=your_key")
     return key
 
 
-def call_gemini(name: str, system: str, user: str, schema: dict) -> tuple[str, dict]:
+def call_gemini(name: str, system: str, user: str, schema: dict, waits: tuple = PATIENT) -> tuple[str, dict]:
     # No temperature here: Google marks it as deprecated for Gemini 3.8.
     body = {
         "systemInstruction": {"parts": [{"text": system}]},
@@ -51,15 +60,18 @@ def call_gemini(name: str, system: str, user: str, schema: dict) -> tuple[str, d
         },
     }
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{name}:generateContent"
-    for attempt in range(5):
-        r = requests.post(url, headers={"x-goog-api-key": api_key()}, json=body, timeout=120)
-        if r.status_code not in (429, 500, 503):
+    for wait in (*waits, None):
+        try:
+            r = requests.post(url, headers={"x-goog-api-key": api_key()}, json=body, timeout=120)
+        except requests.RequestException as e:
+            raise LLMError(f"Gemini can't be reached: {type(e).__name__}")
+        if r.status_code not in (429, 500, 503) or wait is None:
             break
-        wait = 20 * (attempt + 1)  # too many requests, or the server is busy: wait and try again
+        # too many requests, or the server is busy: wait and try again
         print(f"  Gemini answered {r.status_code}, waiting {wait} s...")
         time.sleep(wait)
     if r.status_code != 200:
-        raise SystemExit(f"Gemini error {r.status_code}: {r.text[:800]}")
+        raise LLMError(f"Gemini error {r.status_code}: {r.text[:800]}")
     data = r.json()
     parts = (data.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
     usage = data.get("usageMetadata", {})
@@ -68,7 +80,7 @@ def call_gemini(name: str, system: str, user: str, schema: dict) -> tuple[str, d
         "tokens_out": (usage.get("candidatesTokenCount") or 0) + (usage.get("thoughtsTokenCount") or 0)}
 
 
-def call_ollama(name: str, system: str, user: str, schema: dict) -> tuple[str, dict]:
+def call_ollama(name: str, system: str, user: str, schema: dict, waits: tuple = ()) -> tuple[str, dict]:
     body = {
         "model": name, "stream": False, "think": False, "format": schema,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -79,19 +91,19 @@ def call_ollama(name: str, system: str, user: str, schema: dict) -> tuple[str, d
     try:
         r = requests.post("http://localhost:11434/api/chat", json=body, timeout=600)
     except requests.ConnectionError:
-        raise SystemExit("Ollama isn't running. Open Ollama from the Start menu and try again.")
+        raise LLMError("Ollama isn't running. Open Ollama from the Start menu and try again.")
     if r.status_code != 200:
-        raise SystemExit(f"Ollama error {r.status_code}: {r.text[:500]}\nIs the model there? Run: ollama pull {name}")
+        raise LLMError(f"Ollama error {r.status_code}: {r.text[:500]}\nIs the model there? Run: ollama pull {name}")
     data = r.json()
     return data["message"]["content"], {"tokens_in": data.get("prompt_eval_count"), "tokens_out": data.get("eval_count")}
 
 
-def generate(model: str, system: str, user: str, schema: dict) -> tuple[dict | None, dict]:
+def generate(model: str, system: str, user: str, schema: dict, waits: tuple = PATIENT) -> tuple[dict | None, dict]:
     """Returns (parsed answer, info). The answer is None if the model didn't produce valid JSON."""
     cfg = LLMS[model]
     start = time.perf_counter()
     call = call_gemini if cfg["provider"] == "gemini" else call_ollama
-    text, info = call(cfg["name"], system, user, schema)
+    text, info = call(cfg["name"], system, user, schema, waits)
     info["seconds"] = round(time.perf_counter() - start, 2)
     try:
         answer = json.loads(text[text.index("{"):text.rindex("}") + 1])
