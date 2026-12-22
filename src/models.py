@@ -44,3 +44,20 @@ def load_model(name: str):
     else:
         print("Device: CPU (no CUDA GPU found) - this works, just slower")
     return model
+
+
+# Picks the best candidates in stage 5: 98.56 nDCG@10 on Turkish XQuAD in the LAMAR paper
+# (2026, Table 12), against 88.59 for Qwen3-Reranker-0.6B.
+RERANKER = "BAAI/bge-reranker-v2-m3"
+
+
+def load_reranker():
+    """Load the cross-encoder that reads a question and a text together and scores the pair."""
+    import torch
+    from sentence_transformers import CrossEncoder
+
+    cuda = torch.cuda.is_available()
+    model = CrossEncoder(RERANKER, device="cuda" if cuda else "cpu", max_length=1024)
+    if cuda:
+        model.model.half()
+    return model

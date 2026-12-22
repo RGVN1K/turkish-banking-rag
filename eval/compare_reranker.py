@@ -30,20 +30,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from compare_retrieval import METRICS, articles_of, evaluate, interval, load_chunks, load_questions, load_vectors
 from embed_chunks import chunk_to_text
-from models import MODELS, load_model
+from models import MODELS, load_model, load_reranker
 from retrieval import BM25, dense_rank, interleave
-
-RERANKER = "BAAI/bge-reranker-v2-m3"
-
-
-def load_reranker():
-    import torch
-    from sentence_transformers import CrossEncoder
-    cuda = torch.cuda.is_available()
-    model = CrossEncoder(RERANKER, device="cuda" if cuda else "cpu", max_length=1024)
-    if cuda:
-        model.model.half()
-    return model
 
 
 def main() -> None:
