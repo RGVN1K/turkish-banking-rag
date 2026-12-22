@@ -1,0 +1,79 @@
+gid,question,source,source_ref,answerable,labels,split
+G001,"Kartım ile yurt dışı alışveriş yaparken bazen kabul olmuyor, ama online alışverişe ve yurt dışına açık.",human,my_questions#1,partial,kart_kanunu|Madde 17=1;kart_kanunu|Madde 18=1,dev
+G002,"Paramı tamamen kullanılamaz hale getirmeden yine de faize koyabilir miyim, günlük faiz gibi?",human,my_questions#2,partial,bankacilik_kanunu|Madde 61=1,dev
+G003,Kredi kartımın limitini nasıl arttırırım?,human,my_questions#3,full,kart_yonetmelik|Madde 22=2;kart_kanunu|Madde 9=2;kart_yonetmelik|Madde 17=1,test
+G004,Banka kartım ile taksitli alışveriş yapabilir miyim?,human,my_questions#4,none,,test
+G005,"Borcumun asgarisini ödemek ile tamamını ödemek arasındaki fark ne, ne avantajları oluyor?",human,my_questions#5,full,kart_kanunu|Madde 26=2;kart_yonetmelik|Madde 20=2;kart_yonetmelik|Madde 22=1;kart_yonetmelik|Madde 17=1;kart_kanunu|Madde 24=1;kart_kanunu|Madde 8=1,dev
+G006,Kredi çekmek için ne koşul var? Bana verecekleri miktarı ve faiz oranını ne belirliyor?,human,my_questions#6,partial,kart_kanunu|Madde 9=1;kart_yonetmelik|Madde 22=1;bankacilik_kanunu|Madde 52=1;bankacilik_kanunu|Madde 144=1,test
+G007,Çocuğuma ek kart çıkarırsam harcamalarını kontrol edebilir miyim?,human,my_questions#7,partial,kart_kanunu|Madde 8=1;kart_kanunu|Madde 9=1,test
+G008,"Hesabımda beklenmeyen hareketler var, çalınmış olabilir. Bunlardan ben mi sorumlu tutulurum?",human,my_questions#8,full,kart_kanunu|Madde 12=2;kart_kanunu|Madde 15=2;kart_yonetmelik|Madde 23=2;kart_kanunu|Madde 16=1;kart_yonetmelik|Madde 17=1,dev
+G009,"Bankamdaki para bankaya bir şey olursa ne olur, tamamen yok mu olacak?",human,my_questions#9,full,bankacilik_kanunu|Madde 63=2;bankacilik_kanunu|Madde 106=2;bankacilik_kanunu|Madde 64=1;bankacilik_kanunu|Madde 107=1;bankacilik_kanunu|Madde 20=1;bankacilik_kanunu|Madde 109=1,test
+G010,Dolar/euro/ruble ile alışveriş yaparken kuru neye göre hesaplıyor?,human,my_questions#10,partial,kart_yonetmelik|Madde 17=1;kart_yonetmelik|Madde 19=1,test
+G011,"Kredi kartı yıllık üyelik ücreti ödemek istemiyorsam, ne yapabilirim?",faq_bddk_ucret,Q001,full,ucret_teblig|Madde 11=2;tuketici_kanunu|Madde 31=2,test
+G012,Bankanın alacağı kredi kartı yıllık üyelik ücreti tutarını nereden öğrenebilirim?,faq_bddk_ucret,Q002,full,ucret_teblig|Madde 9=2;ucret_teblig|Madde 5=1;kart_kanunu|Madde 13=1;kart_yonetmelik|Madde 24=1;kart_yonetmelik|Madde 17=1;kart_yonetmelik|Madde 19=1,test
+G013,Kullanmadığım kredi kartı için yıllık üyelik ücreti ödemek zorunda mıyım?,faq_bddk_ucret,Q003,full,ucret_teblig|Madde 11=2,test
+G014,Kartımı kaybettim. Kart yenileme için ücret öder miyim?,faq_bddk_ucret,Q004,full,ucret_teblig|Madde 11=2,dev
+G015,Ek kart için üyelik ücreti öder miyim?,faq_bddk_ucret,Q005,full,ucret_teblig|Madde 11=2,dev
+G016,Kredi kartımdan taksitli nakit avans kullandım. Banka bana hangi ücretleri yansıtabilir?,faq_bddk_ucret,Q007,full,ucret_teblig|Madde 10=2,test
+G017,Mevduat/ Katılma/ Özel Cari hesabım için hesap işletim ücreti alınabilir mi?,faq_bddk_ucret,Q009,full,ucret_teblig|Madde 13=2,test
+G018,"Banka aldığım kredi ile ilgili olarak benden rehin, ipotek ve ekspertiz ücreti alabilir mi?",faq_bddk_ucret,Q011,full,ucret_teblig|Madde 10=2,test
+G019,"Konut kredisi taksitlerim bitti, buna ilişkin bankadan alacağım borcu yoktur kağıdı için banka benden ücret tahsil edebilir mi?",faq_bddk_ucret,Q013,full,ucret_teblig|Madde 10=2,test
+G020,"Yaptığım havale/ EFT yanlış hesaba gönderildiğinden iade oldu, ama banka benden havale/ EFT işlem ücreti alabilir mi?",faq_bddk_ucret,Q014,full,ucret_teblig|Madde 12=2,dev
+G021,Banka kira ödemelerim için ev sahibimin hesabına yatırdığım paradan ücret kesebilir mi?,faq_bddk_ucret,Q015,full,ucret_teblig|Madde 12=2,dev
+G022,Kendi bankamın ATM'sinden yaptığım işlemler için ücret öder miyim?,faq_bddk_ucret,Q016,full,ucret_teblig|Madde 14=2,dev
+G023,Başka banka ATM'sinden yaptığım işlemler için ücret öder miyim?,faq_bddk_ucret,Q017,full,ucret_teblig|Madde 14=2,dev
+G024,"Banka, müşterilerine ilişkin bilgi ve belgeleri ne kadar süre ile saklamak zorundadır ve talep ettiğim evrak için benden ücret isteyebilir mi?",faq_bddk_ucret,Q018,full,bankacilik_kanunu|Madde 42=2;ucret_teblig|Madde 9=2;bankacilik_kanunu|Madde 76=1,test
+G025,Tüketici Kredisi sözleşmesi nedir?,faq_ticaret,Q037,full,tuketici_kanunu|Madde 22=2,test
+G026,Tüketici kredilerinde sigorta yaptırmak zorunlu mudur?,faq_ticaret,Q039,full,tuketici_kanunu|Madde 29=2;tuketici_kanunu|Madde 38=1,test
+G027,Tüketici kredilerinde sözleşmesi yan finansal ürün alım şartına bağlanabilir mi?,faq_ticaret,Q040,full,tuketici_kanunu|Madde 29=2;tuketici_kanunu|Madde 38=1;tuketici_kanunu|Madde 6=1,test
+G028,"Kullanılan kredilerde tahsil edilen tahsis ücreti, istihbarat ücreti vb. kesintiler yasal mıdır?",faq_ticaret,Q041,full,ucret_teblig|Madde 10=2;tuketici_kanunu|Madde 4=1;ucret_teblig|Madde 6=1,test
+G029,Kredi sözleşmesine ilişkin hesap açılması durumunda bu hesaptan ücret alınabilir mi?,faq_ticaret,Q042,full,tuketici_kanunu|Madde 31=2;ucret_teblig|Madde 10=2;tuketici_kanunu|Madde 39=1,dev
+G030,Tüketici kredilerinde tüketicinin temerrüde düşmesi durumunda kalan borcun tamamı hangi şartlarda talep edilebilir?,faq_ticaret,Q043,full,tuketici_kanunu|Madde 28=2;tuketici_kanunu|Madde 34=1,test
+G031,Tüketici kredisi kullanımından caymak mümkün müdür?,faq_ticaret,Q044,full,tuketici_kanunu|Madde 24=2,test
+G032,"Mesafeli yolla (telefon, internet vb. aracılığıyla) kullanılan krediden cayma hakkı var mıdır?",faq_ticaret,Q045,full,tuketici_kanunu|Madde 49=2;tuketici_kanunu|Madde 24=2,dev
+G033,Bankalar hangi hizmetler için masraf ya da ücret talep edebilir?,faq_ticaret,Q048,full,ucret_teblig|Madde 6=2;tuketici_kanunu|Madde 4=1;ucret_teblig|Madde 10=1;ucret_teblig|Madde 11=1;ucret_teblig|Madde 12=1;ucret_teblig|Madde 13=1;ucret_teblig|Madde 14=1;ucret_teblig|Madde 15=1,test
+G034,Tüketici kredisinin vadesinden önce ödenmesi durumunda herhangi bir indirim söz konusu mudur?,faq_ticaret,Q049,full,tuketici_kanunu|Madde 27=2;tuketici_kanunu|Madde 37=1,dev
+G035,Bağlı kredi sözleşmesi nedir?,faq_ticaret,Q050,full,tuketici_kanunu|Madde 30=2;tuketici_kanunu|Madde 35=1,test
+G036,Bağlı kredi kullanılması durumunda malın veya hizmetin hiç ya da gereği gibi teslim veya ifa edilmemesinden ötürü satıcı/sağlayıcı ile birlikte banka da sorumlu mudur?,faq_ticaret,Q051,full,tuketici_kanunu|Madde 30=2;tuketici_kanunu|Madde 35=1,dev
+G037,Tüketicinin bilgisi dışında hesabından ve kredi kartından 3. şahıslar tarafından çekilen veya harcanan ücretlerin iadesi taleplerinde ne yapılmalıdır? Bankalarda oluşan güvenlik zafiyeti ile tüketicilerin 3D secure şifresini gönderememeleri ve tüketicilerin hesabından para tahsil edilmesi halinde tüketiciler bankaya başvurabilir mi?,faq_ticaret,Q054,full,kart_kanunu|Madde 12=2;kart_kanunu|Madde 15=2;kart_yonetmelik|Madde 23=2;kart_kanunu|Madde 16=1;kart_yonetmelik|Madde 17=1;kart_kanunu|Madde 11=1,dev
+G038,"Banka ile sorun yaşıyorum ne yapmalıyım, bankaya yaptığım şikayet ve itiraz başvurularına banka ne kadar sürede cevap verir?",faq_bddk_diger,Q024,partial,kart_kanunu|Madde 11=1;tuketici_kanunu|Madde 68=1;bankacilik_kanunu|Madde 76=1;bankacilik_kanunu|Madde 80=1,test
+G039,Mevduat zamanaşımı ne demektir?,faq_bddk_diger,Q028,full,bankacilik_kanunu|Madde 62=2,test
+G040,Mevduat/Katılım fonu sigortası nedir?,faq_bddk_diger,Q030,full,bankacilik_kanunu|Madde 63=2;bankacilik_kanunu|Madde 64=1;bankacilik_kanunu|Madde 106=1;bankacilik_kanunu|Madde 111=1,test
+G041,Mevduatımı istediğim zaman çekebilir miyim?,faq_bddk_diger,Q033,full,bankacilik_kanunu|Madde 61=2;bankacilik_kanunu|Madde 3=1,test
+G042,Kredi kartı faiz oranları nelerdir?,faq_banka_garanti,Q062,partial,kart_kanunu|Madde 26=1;kart_kanunu|Madde 13=1;kart_yonetmelik|Madde 17=1;kart_yonetmelik|Madde 24=1;kart_yonetmelik|Madde 19=1,dev
+G043,Faiz nasıl hesaplanır ve limit aşım faizi nedir?,faq_banka_garanti,Q063,full,kart_kanunu|Madde 26=2;kart_yonetmelik|Madde 20=2;kart_kanunu|Madde 9=2;kart_yonetmelik|Madde 17=1,dev
+G044,Kredi kartımın kaybolması veya çalınması durumunda ne yapmam gerekiyor?,faq_banka_garanti,Q065,full,kart_kanunu|Madde 16=2;kart_kanunu|Madde 12=1;kart_yonetmelik|Madde 23=1;kart_yonetmelik|Madde 17=1,dev
+G045,"Ekstre nedir, fax veya e-mail ile alabilir miyim? Hesap kesim tarihimi nasıl değişir?",faq_banka_garanti,Q066,full,kart_kanunu|Madde 10=2;kart_yonetmelik|Madde 19=2,test
+G046,Kişisel Veri Nedir?,faq_kvkk,Q079,full,kvkk|Madde 3=2,dev
+G047,Açık Rıza Nedir?,faq_kvkk,Q088,full,kvkk|Madde 3=2,test
+G048,Açık Rıza Geri Alınabilir mi?,faq_kvkk,Q090,none,,dev
+G049,Kişisel Verilerin İşlenme Şartları Nelerdir?,faq_kvkk,Q101,full,kvkk|Madde 5=2;kvkk|Madde 6=1;kvkk|Madde 4=1,dev
+G050,"Kişisel Veriler Hangi Şartlarda Silinmeli, Yok Edilmeli veya Anonim Hale Getirilmelidir?",faq_kvkk,Q109,full,kvkk|Madde 7=2;kvkk|Madde 11=1,test
+G051,Veri Sorumlusunun Aydınlatma Yükümlülüğünün Kapsamı Nedir?,faq_kvkk,Q113,full,kvkk|Madde 10=2;kvkk|Madde 28=1,dev
+G052,İlgili Kişinin Hakları Nelerdir?,faq_kvkk,Q115,full,kvkk|Madde 11=2;kvkk|Madde 28=1,dev
+G053,Veri Sorumlusuna Başvuru İçin Herhangi Bir Ücret Öngörülmüş müdür?,faq_kvkk,Q120,full,kvkk|Madde 13=2,dev
+G054,Veri Sorumlusu İlgili Kişinin Talebini Hangi Süre İçinde Yerine Getirir?,faq_kvkk,Q121,full,kvkk|Madde 13=2,test
+G055,Doğrudan Kurula Şikâyet Yoluna Gidilebilir mi?,faq_kvkk,Q125,full,kvkk|Madde 14=2;kvkk|Madde 13=1,test
+G056,İlgili Kişinin Tazminat Davası Açma Hakkı Var mıdır?,faq_kvkk,Q128,full,kvkk|Madde 14=2;kvkk|Madde 11=2,test
+G057,Kurul Öngörülen Süre İçinde İlgili Kişiye Cevap Vermezse Ne Olur?,faq_kvkk,Q134,full,kvkk|Madde 15=2,test
+G058,"Türev ürünlere (Forward, Swap, Futures, Opsiyon vb.) ve foreks işlemlere ilişkin banka ile yaşadığım uyuşmazlıkların çözümü BDDK'nın yetkisinde midir?",faq_bddk_diger,Q019,partial,bankacilik_kanunu|Madde 80=1;tuketici_kanunu|Madde 68=1,test
+G059,EFT işleminde karşı hesaba para gecikmeli geldi/gelmedi. Ne yapabilirim?,faq_bddk_diger,Q026,none,,dev
+G060,Banka döviz ve altın alım/satım fiyatlarını neye göre belirliyor?,faq_bddk_diger,Q032,none,,test
+G061,Faktoring şirketleri hangi alacakların tahsilini üstlenebilir?,faq_bddk_diger,Q034,none,,dev
+G062,Kefil olmak istediğimde neden eşimin rızası / imzası talep ediliyor?,faq_banka_ziraat,Q059,none,,test
+G063,"Mevcut kredimin geri ödemesinde zorluk çekiyorum, yeniden yapılandırma imkanım olabilir mi?",faq_banka_ziraat,Q060,none,,test
+G064,Hesap hareketlerimde gördüğüm Yılsonu Reeskont Kesintisi nedir?,faq_banka_ziraat,Q061,none,,test
+G065,Bankada çalışan bir tanıdığım hesabımda ne kadar para olduğunu başkasına söyleyebilir mi?,llm_draft,draft#1,full,bankacilik_kanunu|Madde 73=2;kvkk|Madde 12=1;bankacilik_kanunu|Madde 159=1;kart_kanunu|Madde 31=1,test
+G066,Hiç istemediğim halde banka bana kredi kartı yollayabilir mi?,llm_draft,draft#2,full,kart_kanunu|Madde 8=2;kart_yonetmelik|Madde 21=2,test
+G067,"Dükkan kartla ödeyince benden fazladan para istedi, buna hakkı var mı?",llm_draft,draft#3,full,kart_kanunu|Madde 17=2,dev
+G068,"Ekstremde tanımadığım bir harcama var, ne zamana kadar karşı çıkabilirim?",llm_draft,draft#4,full,kart_kanunu|Madde 11=2;kart_kanunu|Madde 16=1;kart_kanunu|Madde 12=1,test
+G069,Kartımın en az ödenmesi gereken kısmını aylarca yatırmazsam kartıma ne olur?,llm_draft,draft#5,full,kart_kanunu|Madde 8=2;kart_yonetmelik|Madde 22=2;kart_kanunu|Madde 26=1;kart_yonetmelik|Madde 20=1,test
+G070,"Kredi kartımı kapattırmak istiyorum, banka bunu kaç gün içinde yapmak zorunda?",llm_draft,draft#6,full,kart_yonetmelik|Madde 18=2;kart_kanunu|Madde 25=1;ucret_teblig|Madde 11=1,dev
+G071,Banka kartımın faizini yükseltirse bana önceden söylemesi gerekir mi?,llm_draft,draft#7,full,kart_kanunu|Madde 25=2;kart_yonetmelik|Madde 18=2;kart_yonetmelik|Madde 17=2,test
+G072,"Bankadan arayıp kampanya anlattılar, hakkımda hangi bilgileri tuttuklarını sorabilir miyim?",llm_draft,draft#8,full,kvkk|Madde 11=2;kvkk|Madde 13=1;kvkk|Madde 10=1,dev
+G073,Banka benim bilgilerimi bana sormadan başka bir şirkete verebilir mi?,llm_draft,draft#9,full,bankacilik_kanunu|Madde 73=2;kvkk|Madde 8=2;kvkk|Madde 5=1;kart_yonetmelik|Madde 21=1;kart_kanunu|Madde 23=1;kart_kanunu|Madde 31=1,dev
+G074,"Kredi taksitimi bir ay geciktirdim, banka hemen bütün borcu isteyebilir mi?",llm_draft,draft#10,full,tuketici_kanunu|Madde 28=2;tuketici_kanunu|Madde 34=1,dev
+G075,Ev kredimi zamanından önce bitirirsem banka benden ceza alır mı?,llm_draft,draft#11,full,tuketici_kanunu|Madde 37=2;ucret_teblig|Madde 10=2;tuketici_kanunu|Madde 27=1,test
+G076,İmzaladığım kredi kağıtlarının bir kopyasını bankadan alabilir miyim?,llm_draft,draft#12,full,bankacilik_kanunu|Madde 76=2;ucret_teblig|Madde 9=2;tuketici_kanunu|Madde 4=1;ucret_teblig|Madde 5=1;tuketici_kanunu|Madde 49=1;kart_kanunu|Madde 24=1,test
+G077,Bankanın sistemi hacklenir de bilgilerim sızarsa bana haber vermek zorundalar mı?,llm_draft,draft#13,full,kvkk|Madde 12=2,test
+G078,"Bankayla anlaşamadım, mahkemeye gitmeden nereye başvurabilirim?",llm_draft,draft#14,full,tuketici_kanunu|Madde 68=2;tuketici_kanunu|Madde 66=2;tuketici_kanunu|Madde 73/A=2;bankacilik_kanunu|Madde 80=2;tuketici_kanunu|Madde 70=1;kart_kanunu|Madde 44=1,dev

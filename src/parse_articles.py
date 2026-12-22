@@ -68,7 +68,22 @@ REMOVED_TEXT_MARK = re.compile(r"\((?:…|\.\.\.)\)")
 
 # A footnote number glued after punctuation that follows a letter: "sağlamaktır.1".
 # Real numbers ("5411 sayılı", "1.000 TL") don't have this shape.
-GLUED_FOOTNOTE = re.compile(r"(?<=[a-zçğıöşüâîû][.,;:])\d{1,3}(?=\s|$)")
+# Up to 6 digits, because several markers can sit side by side: "yapılır.1516" = 15 and 16.
+GLUED_FOOTNOTE = re.compile(r"(?<=[a-zçğıöşüâîû][.,;:])\d{1,6}(?=\s|$)")
+
+# The same marker separated by a space, alone at the end of a line: "dikkate alınmaz. 22".
+TRAILING_FOOTNOTE = re.compile(r"(?<=[a-zçğıöşüâîû]\.)[ \t]+\d{1,4}[ \t]*$", re.M)
+
+# Word writes this message into the text when a cross-reference inside the file is broken.
+# Removed-text marks and a footnote may stand before it: "vergisinden, (…)62 (…)Hata: ...".
+WORD_ERROR = re.compile(r"(?:\(…\)\d{1,3})?[ \t]*(?:\(…\))?[ \t]*Hata: Başvuru kaynağı bulunamadı")
+
+# Headings have no end punctuation, so there the marker touches the last word directly:
+# "Yaptırım hükümleri252627" = footnotes 25, 26 and 27.
+HEADING_FOOTNOTE = re.compile(r"(?<=[a-zçğıöşüâîû])\d{1,6}$")
+
+# Used only for checking the result: digits still glued to a word or its punctuation.
+LEFTOVER_DIGITS = re.compile(r"[a-zçğıöşüâîû]{2}[.,;:]?\d+(?=\s|$)")
 
 UNDERSCORE_LINE = re.compile(r"^\s*[_\-]{3,}\s*$")
 
@@ -88,6 +103,8 @@ def is_heading_candidate(line: str) -> bool:
     long. The limit is 200 because some real headings run past 100 characters.
     """
     s = line.strip()
+    if ARTICLE_HEADER.match(s):  # a repealed one-line article ("Geçici Madde 23 — (Mülga...)")
+        return False
     return 0 < len(s) <= 200 and s[-1] not in ".,;:" and not is_caps_title(s)
 
 
@@ -147,6 +164,9 @@ def clean_text(text: str) -> tuple[str, list[str], int]:
     text = AMENDMENT_NOTE.sub("", text)
     n_footnotes += len(GLUED_FOOTNOTE.findall(text))
     text = GLUED_FOOTNOTE.sub("", text)
+    n_footnotes += len(TRAILING_FOOTNOTE.findall(text))
+    text = TRAILING_FOOTNOTE.sub("", text)
+    text = WORD_ERROR.sub("", text)
     text = REMOVED_TEXT_MARK.sub("", text)
 
     lines = []
@@ -206,6 +226,7 @@ def parse_document(doc_id: str, meta: dict) -> tuple[list[dict], dict]:
         # Heading = previous non-empty line, if it looks like a heading.
         prev = next((lines[i] for i in range(start - 1, -1, -1) if lines[i].strip()), "")
         heading = clean_text(prev)[0] if is_heading_candidate(prev) else ""
+        heading, n_heading_fn = HEADING_FOOTNOTE.subn("", heading)
 
         m = ARTICLE_HEADER.match(block[0])
         label = article_label(m)
@@ -228,11 +249,13 @@ def parse_document(doc_id: str, meta: dict) -> tuple[list[dict], dict]:
         stats["articles"] += 1
         stats["repealed"] += repealed
         stats["no_heading"] += heading == ""
-        stats["footnotes_removed"] += n_fn
+        stats["footnotes_removed"] += n_fn + n_heading_fn
         stats["notes_removed"] += len(notes)
 
     stats["number_fixes"] = fix_glued_footnote_numbers(articles)
     stats["numbering_problems"] = check_numbering(articles)
+    stats["leftover_digits"] = [f"{a['article']}: {m.group(0)!r}" for a in articles
+                                for m in LEFTOVER_DIGITS.finditer(a["heading"] + "\n" + a["text"])]
     return articles, stats
 
 
@@ -255,6 +278,8 @@ def main() -> None:
             print(f"   fixed number: {fix}")
         for problem in st["numbering_problems"]:
             print(f"   numbering: {problem}")
+        for leftover in st["leftover_digits"]:
+            print(f"   leftover digits: {leftover}")
         all_articles.extend(articles)
 
     # Duplicate labels inside one document would break citations later.
